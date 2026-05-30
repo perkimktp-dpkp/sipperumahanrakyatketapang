@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pelayanan Terpadu Perumahan | Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Ketapang</title>
+    <meta name="description" content="Sistem Informasi Pelayanan Verifikasi Site Plan dan Penyerahan Prasarana, Sarana, dan Utilitas (PSU) Perumahan - Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Ketapang.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- SVG Filter to make JPEG white background transparent -->
+    <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+        <defs>
+            <filter id="transparent-logo">
+                <feColorMatrix type="matrix" values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    -1.5 -1.5 -1.5 4.5 0
+                " />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Animated background glowing blobs -->
+    <div class="blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar glass-effect" id="main-nav">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" id="btn-brand">
+                <img src="logo-ketapang.jpg" alt="Logo Kabupaten Ketapang" class="brand-logo-img">
+                <div class="brand-text">
+                    <span class="brand-title">Sip Perumahan Rakyat</span>
+                    <span class="brand-subtitle">Dinas Perumahan Rakyat Kab. Ketapang</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-view="view-home"><i class="fa-solid fa-house"></i> Beranda</a>
+                <a href="#" class="nav-link" data-view="view-history" id="nav-track"><i class="fa-solid fa-list-check"></i> Lacak Berkas</a>
+                <a href="#" class="nav-link" data-view="view-downloads" id="nav-downloads"><i class="fa-solid fa-file-arrow-down"></i> Unduh Format</a>
+                <a href="#" class="nav-link admin-only" data-view="view-admin" id="nav-admin" style="display: none;"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+            </div>
+            <div class="nav-actions">
+                <div class="auth-wrapper" id="auth-status-container">
+                    <button class="btn btn-login-google" id="btn-login-trigger">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="content-container">
+        
+        <!-- ================= LANDING VIEW ================= -->
+        <section id="view-home" class="app-view active">
+
+            <!-- === HERO SECTION (ATTENTION - AIDA Hook) === -->
+            <header class="hero-section">
+                <!-- Government Logo - Transparent elegant -->
+                <div class="hero-logo-container">
+                    <div class="hero-logo-ring">
+                        <img src="logo-ketapang.jpg" alt="Logo Pemerintah Kabupaten Ketapang" class="hero-logo-img">
+                    </div>
+                </div>
+
+                <h1 class="hero-title animate-text">
+                    Urus Site Plan &amp; Penyerahan Prasarana, Sarana dan Utilitas (PSU) Perumahan<br>
+                    <span class="hero-title-highlight">Lebih Cepat, Lebih Transparan!</span>
+                    <span class="hero-title-department">Dinas Perumahan Rakyat dan Kawasan Permukiman<br>Kabupaten Ketapang</span>
+                </h1>
+
+                <!-- INTEREST: Sub-headline -->
+                <p class="hero-lead">Kini, pengurusan verifikasi berkas rencana tapak (site plan) dan serah terima Prasarana, Sarana dan Utilitas (PSU) perumahan di Kabupaten Ketapang hadir lebih dekat, <strong>bebas antrean</strong>, mudah diakses, dan dapat dipantau setiap detiknya secara <strong>real-time</strong>.</p>
+
+                <!-- DESIRE: Feature Badges -->
+                <div class="hero-badges">
+                    <span class="badge badge-feature"><i class="fa-solid fa-bolt"></i> Cepat &amp; Transparan</span>
+                    <span class="badge badge-feature"><i class="fa-solid fa-shield-check"></i> Aman &amp; Terverifikasi</span>
+                    <span class="badge badge-feature"><i class="fa-solid fa-mobile-screen"></i> Akses Multi-Device</span>
+                    <span class="badge badge-feature"><i class="fa-solid fa-satellite-dish"></i> Pantau Real-Time</span>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="hero-social-links">
+                    <a href="https://instagram.com/dpkpketapang" target="_blank" class="social-link social-instagram">
+                        <i class="fa-brands fa-instagram"></i> @dpkpketapang
+                    </a>
+                    <a href="https://facebook.com/dpkpketapang" target="_blank" class="social-link social-facebook">
+                        <i class="fa-brands fa-facebook"></i> @dpkpketapang
+                    </a>
+                </div>
+            </header>
+
+            <!-- === SERVICE CARDS (ACTION - AIDA Final Push) === -->
+            <div class="services-section-header">
+                <h2 class="services-section-title">Pilih Layanan Permohonan</h2>
+                <p class="services-section-sub">Dua layanan digital terintegrasi untuk pengembang perumahan di Kabupaten Ketapang</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Site Plan -->
+                <div class="service-card glass-effect animate-card">
+                    <div class="card-glow-overlay glow-indigo"></div>
+                    <div class="service-card-header">
+                        <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <span class="service-badge-tag tag-blue">Layanan 1</span>
+                    </div>
+                    <h2 class="service-title">Verifikasi &amp; Pengesahan Site Plan</h2>
+                    <p class="service-desc">Ubah rencana konstruksi pengembangan perumahan Anda menjadi kawasan legal bernilai investasi tinggi. Proses pengajuan dokumen teknis diselesaikan dengan waktu yang efisien dan transparan!</p>
+                    <div class="service-meta">
+                        <span class="meta-item"><i class="fa-solid fa-file-shield"></i> 9 Dokumen Wajib</span>
+                        <span class="meta-item"><i class="fa-solid fa-clock"></i> Estimasi: 3 sampai 21 Hari Kerja</span>
+                    </div>
+                    <button class="btn btn-primary btn-block btn-start-service" id="btn-start-siteplan" data-service="site-plan">
+                        <i class="fa-solid fa-rocket"></i> Mulai Permohonan
+                    </button>
+                </div>
+
+                <!-- Service 2: PSU -->
+                <div class="service-card glass-effect animate-card">
+                    <div class="card-glow-overlay glow-cyan"></div>
+                    <div class="service-card-header">
+                        <div class="service-icon"><i class="fa-solid fa-road-barrier"></i></div>
+                        <span class="service-badge-tag tag-cyan">Layanan 2</span>
+                    </div>
+                    <h2 class="service-title">Penyerahan PSU Perumahan</h2>
+                    <p class="service-desc">Resmikan aset prasarana (jalan, drainase, tempat pembuangan sampah), sarana (RTH, tempat ibadah dan sarana lainnya), dan utilitas ke Pemerintah Daerah Kabupaten Ketapang secara sah untuk jaminan perawatan jangka panjang dan fasilitas publik berfungsi dengan baik.</p>
+                    <div class="service-meta">
+                        <span class="meta-item"><i class="fa-solid fa-file-shield"></i> 5 Dokumen Wajib</span>
+                        <span class="meta-item"><i class="fa-solid fa-clock"></i> Estimasi: 3 sampai 21 Hari Kerja</span>
+                    </div>
+                    <button class="btn btn-secondary btn-block btn-start-service" id="btn-start-psu" data-service="psu">
+                        <i class="fa-solid fa-rocket"></i> Mulai Permohonan
+                    </button>
+                </div>
+            </div>
+
+            <!-- === ALUR PERMOHONAN SECTION === -->
+            <section class="guidelines-section glass-effect">
+                <div class="guidelines-header">
+                    <div class="guidelines-icon-wrap"><i class="fa-solid fa-route"></i></div>
+                    <div>
+                        <h3 class="section-subtitle">Alur Permohonan &amp; Keterbukaan Informasi</h3>
+                        <p class="section-subtitle-desc">Proses transparan 6 langkah yang terstruktur dan dapat dipantau secara real-time</p>
+                    </div>
+                </div>
+                <div class="steps-flow">
+                    <div class="step-flow-item">
+                        <div class="step-number">1</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-list-check"></i></div>
+                        <h4>Pelacakan Cepat</h4>
+                        <p>Gunakan nomor tiket pelacakan unik untuk memantau kemajuan berkas Anda secara real-time.</p>
+                    </div>
+                    <div class="step-flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="step-flow-item">
+                        <div class="step-number">2</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-upload"></i></div>
+                        <h4>Isi Data &amp; Upload</h4>
+                        <p>Mengisi form digital dan mengunggah semua berkas persyaratan.</p>
+                    </div>
+                    <div class="step-flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="step-flow-item">
+                        <div class="step-number">3</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h4>Verifikasi Berkas</h4>
+                        <p>Tim Teknis memeriksa keabsahan dan kelengkapan dokumen.</p>
+                    </div>
+                    <div class="step-flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="step-flow-item">
+                        <div class="step-number">4</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-presentation-screen"></i></div>
+                        <h4>Presentasi Teknis</h4>
+                        <p>Presentasi dari pengembang didampingi penggambar siteplan &amp; dibolehkan menambah keterwakilan 1 orang asisten dari pengembang sebelum survei. Diwajibkan membawa berkas permohonan yang bertanda tangan materai.</p>
+                    </div>
+                    <div class="step-flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="step-flow-item">
+                        <div class="step-number">5</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-map-pin"></i></div>
+                        <h4>Survei &amp; Perbaikan</h4>
+                        <p>Survei lapangan kolaboratif dan perbaikan berkas jika diperlukan.</p>
+                    </div>
+                    <div class="step-flow-connector"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="step-flow-item">
+                        <div class="step-number">6</div>
+                        <div class="step-icon-small"><i class="fa-solid fa-seal-check"></i></div>
+                        <h4>Pengesahan</h4>
+                        <p>Penerbitan dokumen persetujuan yang sah.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= DOWNLOADS VIEW ================= -->
+        <section id="view-downloads" class="app-view">
+            <div class="section-header" style="text-align: center; margin: 3rem auto 3.5rem; max-width: 760px;">
+                <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-file-arrow-down" style="color: var(--primary);"></i> Pusat Unduh Dokumen Format Resmi</h2>
+                <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.5;">Silakan unduh dokumen format baku permohonan di bawah ini sebagai lampiran persyaratan wajib.</p>
+            </div>
+
+            <div class="downloads-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto 5rem auto; padding: 0 1.5rem;">
+                <!-- Download Card 1: Site Plan -->
+                <div class="service-card glass-effect animate-card" style="padding: 2.2rem; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; border-radius: var(--border-radius-lg); text-align: left;">
+                    <div class="card-glow-overlay glow-indigo" style="background: radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 50%); position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem;"><i class="fa-regular fa-file-word"></i></div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.4;">Format Permohonan Verifikasi & Pengesahan Site Plan ke Pemkab Ketapang</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 2rem; flex-grow: 1;">Format surat permohonan resmi pengajuan verifikasi teknis serta pengesahan Rencana Tapak (Site Plan) perumahan kepada Kepala Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Ketapang. Format MS Word (.docx).</p>
+                    <a href="https://docs.google.com/document/d/1ndp2KcpCe4H_hJMJ1b4zwUL1Z9b9W_gA/edit?usp=drivesdk&ouid=115293911828849774258&rtpof=true&sd=true" target="_blank" class="btn btn-primary btn-block" style="text-decoration: none; font-weight: 700; height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0;"><i class="fa-solid fa-download"></i> Unduh Format Site Plan</a>
+                </div>
+
+                <!-- Download Card 2: PSU -->
+                <div class="service-card glass-effect animate-card" style="padding: 2.2rem; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; border-radius: var(--border-radius-lg); text-align: left;">
+                    <div class="card-glow-overlay glow-cyan" style="background: radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 50%); position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+                    <div style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1.5rem;"><i class="fa-regular fa-file-word"></i></div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.4;">Format Permohonan Penyerahan PSU Perumahan ke Pemkab Ketapang</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 2rem; flex-grow: 1;">Format surat permohonan resmi pengajuan penyerahan Prasarana, Sarana, dan Utilitas (PSU) perumahan kepada Kepala Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Ketapang. Format MS Word (.docx).</p>
+                    <a href="https://docs.google.com/document/d/1w4wlBS2n_dPY-AaPAbEWof6Gu8aGjnVi/edit?usp=drivesdk&ouid=115293911828849774258&rtpof=true&sd=true" target="_blank" class="btn btn-secondary btn-block" style="text-decoration: none; font-weight: 700; height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0;"><i class="fa-solid fa-download"></i> Unduh Format PSU</a>
+                </div>
+
+                <!-- Download Card 3: Pernyataan Kesanggupan PSU -->
+                <div class="service-card glass-effect animate-card" style="padding: 2.2rem; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; border-radius: var(--border-radius-lg); text-align: left;">
+                    <div class="card-glow-overlay glow-indigo" style="background: radial-gradient(circle at 10% 10%, rgba(245, 158, 11, 0.06) 0%, transparent 50%); position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+                    <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 1.5rem;"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.4;">Format Surat Pernyataan Kesanggupan Penyerahan PSU</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 2rem; flex-grow: 1;">Format surat pernyataan kesanggupan pengembang untuk menyerahkan Prasarana, Sarana, dan Utilitas (PSU) perumahan secara sukarela kepada Pemerintah Daerah bermaterai Rp 10.000. Format MS Word (.docx).</p>
+                    <a href="https://docs.google.com/document/d/1O4IAGfjKP9c5Z4F6BypMHXq5Bcq4gqHq/edit?usp=drivesdk&ouid=115293911828849774258&rtpof=true&sd=true" target="_blank" class="btn btn-muted btn-block" style="text-decoration: none; font-weight: 700; height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-color: #f59e0b; color: #d97706; background: rgba(245, 158, 11, 0.05); margin: 0;"><i class="fa-solid fa-download"></i> Unduh Surat Kesanggupan</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SITE PLAN WIZARD VIEW ================= -->
+        <section id="view-site-plan-form" class="app-view">
+            <div class="form-container-header">
+                <button class="btn-back"><i class="fa-solid fa-chevron-left"></i> Kembali ke Beranda</button>
+                <h2 class="form-view-title"><i class="fa-solid fa-map-location-dot"></i> Formulir Verifikasi & Pengesahan Site Plan</h2>
+                <p class="form-view-subtitle">Harap lengkapi informasi pemohon, rencana tapak, dan unggah 9 dokumen persyaratan berikut secara teliti.</p>
+            </div>
+
+            <!-- Form Wizard Progress Bar -->
+            <div class="wizard-progress glass-effect">
+                <div class="progress-bar-fill" style="width: 25%;"></div>
+                <div class="wizard-step active" data-step="1">
+                    <div class="step-icon"><i class="fa-solid fa-user"></i></div>
+                    <span>Data Pemohon</span>
+                </div>
+                <div class="wizard-step" data-step="2">
+                    <div class="step-icon"><i class="fa-solid fa-map"></i></div>
+                    <span>Detail Rencana</span>
+                </div>
+                <div class="wizard-step" data-step="3">
+                    <div class="step-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <span>Dokumen Berkas</span>
+                </div>
+                <div class="wizard-step" data-step="4">
+                    <div class="step-icon"><i class="fa-solid fa-square-check"></i></div>
+                    <span>Konfirmasi</span>
+                </div>
+            </div>
+
+            <!-- Multi-step Form -->
+            <form id="form-site-plan" class="wizard-form-body glass-effect" novalidate>
+                
+                <!-- STEP 1: Applicant Data -->
+                <div class="form-step-content active" data-step-content="1">
+                    <h3 class="step-title">Langkah 1: Informasi Pemilik / Pemohon</h3>
+                    <div class="form-grid">
+                        <div class="form-group col-12">
+                            <label for="sp-ktp-name"><i class="fa-solid fa-id-card"></i> Nama Lengkap (Sesuai KTP)</label>
+                            <input type="text" id="sp-ktp-name" class="form-control" placeholder="Contoh: Adi Wijaya, S.T." required>
+                            <span class="validation-message">Nama wajib diisi sesuai KTP</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-ktp-number"><i class="fa-solid fa-address-card"></i> NIK / No. KTP</label>
+                            <input type="text" id="sp-ktp-number" class="form-control" placeholder="16 digit NIK" pattern="^[0-9]{16}$" maxlength="16" required>
+                            <span class="validation-message">NIK harus terdiri dari 16 digit angka</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-phone"><i class="fa-solid fa-phone"></i> Nomor HP / WhatsApp</label>
+                            <input type="tel" id="sp-phone" class="form-control" placeholder="Contoh: 08123456789" required>
+                            <span class="validation-message">Nomor HP aktif wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-email"><i class="fa-solid fa-envelope"></i> Alamat Email</label>
+                            <input type="email" id="sp-email" class="form-control" placeholder="Contoh: nama.pengembang@gmail.com" required>
+                            <span class="validation-message">Alamat email aktif wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-company"><i class="fa-solid fa-building"></i> Nama Badan Usaha / Perusahaan <span class="optional-tag">(Opsional untuk Perorangan)</span></label>
+                            <input type="text" id="sp-company" class="form-control" placeholder="Contoh: PT. Kalbar Jaya Lestari">
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="sp-applicant-address"><i class="fa-solid fa-location-dot"></i> Alamat Korespondensi</label>
+                            <textarea id="sp-applicant-address" class="form-control" rows="3" placeholder="Alamat lengkap rumah atau kantor pengembang..." required></textarea>
+                            <span class="validation-message">Alamat korespondensi wajib diisi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Project Details -->
+                <div class="form-step-content" data-step-content="2">
+                    <h3 class="step-title">Langkah 2: Informasi Rencana Tapak & Lokasi</h3>
+                    <div class="form-grid">
+                        <div class="form-group col-12">
+                            <label for="sp-project-name"><i class="fa-solid fa-tree-city"></i> Nama Perumahan / Proyek</label>
+                            <input type="text" id="sp-project-name" class="form-control" placeholder="Contoh: Perumahan Griya Indah Lestari Tahap II" required>
+                            <span class="validation-message">Nama proyek perumahan wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-cert-number"><i class="fa-solid fa-certificate"></i> Nomor Sertifikat Tanah (SHM/HGB)</label>
+                            <input type="text" id="sp-cert-number" class="form-control" placeholder="Contoh: SHM No. 4231 / Ketapang" required>
+                            <span class="validation-message">Nomor sertifikat tanah wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-land-area"><i class="fa-solid fa-maximize"></i> Luas Lahan Perumahan (m²)</label>
+                            <input type="number" id="sp-land-area" class="form-control" min="100" placeholder="Contoh: 15000" required>
+                            <span class="validation-message">Luas lahan wajib berupa angka positif</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-subdistrict"><i class="fa-solid fa-map-location"></i> Kecamatan Proyek</label>
+                            <input type="text" id="sp-subdistrict" class="form-control" placeholder="Contoh: Delta Pawan" required>
+                            <span class="validation-message">Nama kecamatan wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="sp-village"><i class="fa-solid fa-map-pin"></i> Kelurahan / Desa Proyek</label>
+                            <input type="text" id="sp-village" class="form-control" placeholder="Contoh: Kali Nilam" required>
+                            <span class="validation-message">Nama kelurahan/desa wajib diisi</span>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="sp-dev-type"><i class="fa-solid fa-user-tie"></i> Kategori Pengembang</label>
+                            <div class="radio-group-horizontal">
+                                <label class="radio-label">
+                                    <input type="radio" name="sp-dev-type" value="PT" checked> PT / Badan Usaha Berbadan Hukum
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="sp-dev-type" value="Perorangan" id="sp-dev-type-personal"> Pengembang Perorangan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: File Attachments -->
+                <div class="form-step-content" data-step-content="3">
+                    <h3 class="step-title">Langkah 3: Unggah 9 Dokumen Lampiran Wajib</h3>
+                    <p class="step-subtitle-info"><i class="fa-solid fa-circle-exclamation text-yellow"></i> Berkas wajib berformat PDF/JPG dengan batas ukuran maksimal 10MB per file.</p>
+                    
+                    <div class="document-upload-list">
+                        <!-- Requirement A -->
+                        <div class="upload-item-card" id="card-sp-doc-ktp">
+                            <div class="upload-info">
+                                <span class="doc-code">A</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">KTP Pemohon & Kontak Lengkap</h4>
+                                    <p class="doc-desc">Scan KTP Pemilik/Direktur & data kontak (KTP, HP, Email) digabung menjadi 1 berkas.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-ktp" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-ktp">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-ktp"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement B -->
+                        <div class="upload-item-card" id="card-sp-doc-akta">
+                            <div class="upload-info">
+                                <span class="doc-code">B</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Akta Pendirian Badan Usaha / Perusahaan</h4>
+                                    <p class="doc-desc">Salinan dokumen akta pendirian resmi perusahaan beserta pengesahan Kemenkumham.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-akta" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-akta">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-akta"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement C -->
+                        <div class="upload-item-card" id="card-sp-doc-gambarsite">
+                            <div class="upload-info">
+                                <span class="doc-code">C</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Salinan Gambar Rencana Teknis & Site Plan</h4>
+                                    <p class="doc-desc">Gambar Situasi, Rencana Tapak, Denah, Tampak, Potongan yang digambar rapi.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-gambarsite" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-gambarsite">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-gambarsite"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement D -->
+                        <div class="upload-item-card" id="card-sp-doc-sertifikat">
+                            <div class="upload-info">
+                                <span class="doc-code">D</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Fotokopi Sertifikat Tanah</h4>
+                                    <p class="doc-desc">Fotokopi sertifikat status tanah (SHM/HGB) atas nama perusahaan atau pemilik tanah.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-sertifikat" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-sertifikat">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-sertifikat"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement E (Conditional: Required only for Perorangan, shown dynamically or optional for PT) -->
+                        <div class="upload-item-card" id="card-sp-doc-rekomdes" data-conditional="true">
+                            <div class="upload-info">
+                                <span class="doc-code">E</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Surat Keterangan RT/RW, Kades, & Camat <span class="conditional-tag-ui text-yellow">(Wajib Perorangan)</span></h4>
+                                    <p class="doc-desc">Rekomendasi/keterangan diketahui aparatur wilayah bagi pengembang individu.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-rekomdes" class="file-input-hidden">
+                                <div class="drop-zone" data-input-id="sp-file-rekomdes">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-rekomdes"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement F -->
+                        <div class="upload-item-card" id="card-sp-doc-kesanggupanpsu">
+                            <div class="upload-info">
+                                <span class="doc-code">F</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Surat Pernyataan Kesanggupan Penyerahan PSU</h4>
+                                    <p class="doc-desc">Surat pernyataan kesanggupan pengembang untuk menyerahkan PSU ke Pemda bermaterai Rp 10.000.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-kesanggupanpsu" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-kesanggupanpsu">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-kesanggupanpsu"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement G -->
+                        <div class="upload-item-card" id="card-sp-doc-petafoto">
+                            <div class="upload-info">
+                                <span class="doc-code">G</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Peta & Foto Digital Lokasi</h4>
+                                    <p class="doc-desc">Foto lokasi proyek dari udara/drone atau foto tampak depan (dilengkapi koordinat/geotagging).</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-petafoto" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-petafoto">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-petafoto"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement H -->
+                        <div class="upload-item-card" id="card-sp-doc-pkkpr">
+                            <div class="upload-info">
+                                <span class="doc-code">H</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">PKKPR (Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang)</h4>
+                                    <p class="doc-desc">Dokumen KKPR atau Izin Lokasi pemanfaatan ruang dari instansi tata ruang.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-pkkpr" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-pkkpr">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-pkkpr"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement I -->
+                        <div class="upload-item-card" id="card-sp-doc-stra">
+                            <div class="upload-info">
+                                <span class="doc-code">I</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">STRA / SKK / Ijazah Arsitek Penggambar</h4>
+                                    <p class="doc-desc">Surat Tanda Registrasi Arsitek, SKK, atau scan Ijazah Sarjana Arsitek yang merancang berkas tapak.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="sp-file-stra" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="sp-file-stra">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="sp-file-stra"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- STEP 4: Review and Submit -->
+                <div class="form-step-content" data-step-content="4">
+                    <h3 class="step-title">Langkah 4: Tinjau Kembali & Konfirmasi Pengiriman</h3>
+                    <p class="step-subtitle-info"><i class="fa-solid fa-shield-halved text-cyan"></i> Sebelum menekan tombol kirim, pastikan seluruh data dan dokumen yang Anda lampirkan sudah benar dan dapat terbaca dengan jelas.</p>
+                    
+                    <div class="review-panel glass-effect-sub">
+                        <div class="review-row">
+                            <span class="review-label">Pemohon / Pemilik:</span>
+                            <span class="review-value" id="rev-sp-owner">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">NIK KTP:</span>
+                            <span class="review-value" id="rev-sp-ktp">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">No. WhatsApp / HP:</span>
+                            <span class="review-value" id="rev-sp-phone">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Email Pelacak:</span>
+                            <span class="review-value" id="rev-sp-email">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Pengembang:</span>
+                            <span class="review-value" id="rev-sp-company">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Nama Perumahan:</span>
+                            <span class="review-value" id="rev-sp-project">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Lokasi Proyek:</span>
+                            <span class="review-value" id="rev-sp-location">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Sertifikat Tanah & Luas:</span>
+                            <span class="review-value" id="rev-sp-cert">-</span>
+                        </div>
+                        <div class="review-row doc-status-row">
+                            <span class="review-label">Unggahan Dokumen Wajib:</span>
+                            <span class="review-value doc-status-pills" id="rev-sp-docs-status">0 / 9 Dokumen Terunggah</span>
+                        </div>
+                    </div>
+
+                    <div class="terms-acceptance">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="sp-terms-check" required>
+                            <span class="checkmark"></span>
+                            <span class="terms-text">Saya menyatakan dengan sadar bahwa segala data dan berkas persyaratan yang diunggah adalah <strong>sah, benar, dan sesuai dengan dokumen asli</strong>. Jika ditemukan manipulasi data di kemudian hari, saya bersedia menerima sanksi sesuai perundang-undangan yang berlaku.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Wizard Actions -->
+                <div class="wizard-actions">
+                    <button type="button" class="btn btn-muted btn-prev" disabled><i class="fa-solid fa-angle-left"></i> Sebelumnya</button>
+                    <button type="button" class="btn btn-primary btn-next">Berikutnya <i class="fa-solid fa-angle-right"></i></button>
+                    <button type="submit" class="btn btn-success btn-submit-form" style="display: none;"><i class="fa-solid fa-paper-plane"></i> Kirim Permohonan</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= PSU HANDOVER WIZARD VIEW ================= -->
+        <section id="view-psu-form" class="app-view">
+            <div class="form-container-header">
+                <button class="btn-back"><i class="fa-solid fa-chevron-left"></i> Kembali ke Beranda</button>
+                <h2 class="form-view-title"><i class="fa-solid fa-road-barrier"></i> Formulir Penyerahan PSU Perumahan</h2>
+                <p class="form-view-subtitle">Harap lengkapi informasi pengembang, data rincian PSU yang akan diserahkan kepada Pemda, serta unggah 5 berkas utama.</p>
+            </div>
+
+            <!-- Form Wizard Progress Bar -->
+            <div class="wizard-progress glass-effect">
+                <div class="progress-bar-fill" style="width: 25%;"></div>
+                <div class="wizard-step active" data-step="1">
+                    <div class="step-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <span>Data Pengembang</span>
+                </div>
+                <div class="wizard-step" data-step="2">
+                    <div class="step-icon"><i class="fa-solid fa-road"></i></div>
+                    <span>Rincian PSU</span>
+                </div>
+                <div class="wizard-step" data-step="3">
+                    <div class="step-icon"><i class="fa-solid fa-file-import"></i></div>
+                    <span>Unggah Berkas</span>
+                </div>
+                <div class="wizard-step" data-step="4">
+                    <div class="step-icon"><i class="fa-solid fa-square-check"></i></div>
+                    <span>Konfirmasi</span>
+                </div>
+            </div>
+
+            <!-- Multi-step Form for PSU -->
+            <form id="form-psu" class="wizard-form-body glass-effect" novalidate>
+                
+                <!-- STEP 1: Developer Info -->
+                <div class="form-step-content active" data-step-content="1">
+                    <h3 class="step-title">Langkah 1: Identitas Pengembang & Perumahan</h3>
+                    <div class="form-grid">
+                        <div class="form-group col-12">
+                            <label for="psu-ktp-name"><i class="fa-solid fa-user"></i> Nama Direktur / Penanggung Jawab</label>
+                            <input type="text" id="psu-ktp-name" class="form-control" placeholder="Nama direktur perusahaan pengembang..." required>
+                            <span class="validation-message">Nama direktur penanggung jawab wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="psu-ktp-number"><i class="fa-solid fa-id-card"></i> NIK Penanggung Jawab</label>
+                            <input type="text" id="psu-ktp-number" class="form-control" placeholder="16 digit NIK" pattern="^[0-9]{16}$" maxlength="16" required>
+                            <span class="validation-message">NIK harus berisi 16 digit angka</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="psu-phone"><i class="fa-solid fa-phone"></i> No. HP / WhatsApp Kantor</label>
+                            <input type="tel" id="psu-phone" class="form-control" placeholder="Contoh: 08123456789" required>
+                            <span class="validation-message">Nomor telepon kantor aktif wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="psu-email"><i class="fa-solid fa-envelope"></i> Alamat Email</label>
+                            <input type="email" id="psu-email" class="form-control" placeholder="Contoh: kantor.pengembang@gmail.com" required>
+                            <span class="validation-message">Alamat email aktif wajib diisi</span>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="psu-company"><i class="fa-solid fa-building"></i> Nama Perusahaan / Pengembang (Akta)</label>
+                            <input type="text" id="psu-company" class="form-control" placeholder="Contoh: PT. Borneo Developer Properti" required>
+                            <span class="validation-message">Nama instansi/perusahaan pengembang wajib diisi</span>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="psu-project-name"><i class="fa-solid fa-tree-city"></i> Nama Perumahan Lokasi PSU</label>
+                            <input type="text" id="psu-project-name" class="form-control" placeholder="Contoh: Perumahan Khatulistiwa Residence" required>
+                            <span class="validation-message">Nama perumahan lokasi penyerahan PSU wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="psu-subdistrict"><i class="fa-solid fa-map-location"></i> Kecamatan Proyek</label>
+                            <input type="text" id="psu-subdistrict" class="form-control" placeholder="Contoh: Benua Kayong" required>
+                            <span class="validation-message">Kecamatan proyek wajib diisi</span>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="psu-village"><i class="fa-solid fa-map-pin"></i> Kelurahan / Desa Proyek</label>
+                            <input type="text" id="psu-village" class="form-control" placeholder="Contoh: Mulia Baru" required>
+                            <span class="validation-message">Desa/kelurahan proyek wajib diisi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Detail PSU to Handover (Dynamic Table) -->
+                <div class="form-step-content" data-step-content="2">
+                    <h3 class="step-title">Langkah 2: Rincian Prasarana, Sarana, dan Utilitas</h3>
+                    <p class="step-subtitle-info"><i class="fa-solid fa-circle-info text-cyan"></i> Masukkan daftar komponen aset PSU yang akan diserahkan kepada Pemda. Klik tombol "Tambah Baris Aset" untuk memasukkan lebih banyak item.</p>
+                    
+                    <div class="dynamic-table-container">
+                        <table class="table-psu-items" id="table-psu-items">
+                            <thead>
+                                <tr>
+                                    <th>Kategori PSU</th>
+                                    <th>Nama Aset / Jenis Konstruksi</th>
+                                    <th>Kondisi Fisik</th>
+                                    <th>Volume / Dimensi (m² / Unit)</th>
+                                    <th class="action-column">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-psu-tbody">
+                                <!-- Initial rows seeded dynamically via JS or HTML -->
+                                <tr>
+                                    <td>
+                                        <select class="form-control table-select psu-category">
+                                            <option value="Prasarana">Prasarana (Jalan & Drainase)</option>
+                                            <option value="Sarana">Sarana (Taman, Tempat Ibadah, RTH)</option>
+                                            <option value="Utilitas">Utilitas (Penerangan, Air, Sampah)</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control table-input psu-name" placeholder="Contoh: Jalan Utama Paving Block" required>
+                                    </td>
+                                    <td>
+                                        <select class="form-control table-select psu-condition">
+                                            <option value="Baik">Baik (100% Berfungsi)</option>
+                                            <option value="Sedang">Sedang (Perlu Perawatan Ringan)</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control table-input psu-volume" placeholder="Contoh: Panjang 200m x Lebar 5m" required>
+                                    </td>
+                                    <td class="action-column">
+                                        <button type="button" class="btn-table-delete disabled" disabled><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-actions">
+                            <button type="button" class="btn btn-secondary-sub" id="btn-add-psu-row"><i class="fa-solid fa-plus"></i> Tambah Baris Aset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: PSU File Attachments -->
+                <div class="form-step-content" data-step-content="3">
+                    <h3 class="step-title">Langkah 3: Unggah 5 Dokumen Persyaratan PSU</h3>
+                    <p class="step-subtitle-info"><i class="fa-solid fa-circle-exclamation text-yellow"></i> Berkas wajib berformat PDF/JPG dengan batas ukuran maksimal 10MB per file.</p>
+                    
+                    <div class="document-upload-list">
+                        <!-- Requirement A -->
+                        <div class="upload-item-card" id="card-psu-doc-ktp">
+                            <div class="upload-info">
+                                <span class="doc-code">A</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">KTP Pemohon / Penanggung Jawab</h4>
+                                    <p class="doc-desc">Scan KTP Direktur utama / Penanggung jawab perusahaan dalam format berwarna.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="psu-file-ktp" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="psu-file-ktp">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="psu-file-ktp"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement B -->
+                        <div class="upload-item-card" id="card-psu-doc-akta">
+                            <div class="upload-info">
+                                <span class="doc-code">B</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Akta Pendirian Badan Usaha</h4>
+                                    <p class="doc-desc">Fotokopi akta pendirian perusahaan pengembang beserta perubahan terakhirnya.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="psu-file-akta" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="psu-file-akta">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="psu-file-akta"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement C -->
+                        <div class="upload-item-card" id="card-psu-doc-siteplan">
+                            <div class="upload-info">
+                                <span class="doc-code">C</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Copy Rencana Tapak / Site Plan yang Telah Disetujui</h4>
+                                    <p class="doc-desc">Salinan dokumen lembar pengesahan Site Plan asli yang telah ditandatangani oleh Dinas Perkim/Pemda.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="psu-file-siteplan" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="psu-file-siteplan">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="psu-file-siteplan"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement D -->
+                        <div class="upload-item-card" id="card-psu-doc-pelepasan">
+                            <div class="upload-info">
+                                <span class="doc-code">D</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Surat Pernyataan Pelepasan Hak Atas Tanah</h4>
+                                    <p class="doc-desc">Surat pernyataan bersedia menyerahkan/melepaskan hak kepemilikan atas tanah PSU kepada Pemda bermaterai Rp 10.000.</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="psu-file-pelepasan" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="psu-file-pelepasan">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="psu-file-pelepasan"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirement E -->
+                        <div class="upload-item-card" id="card-psu-doc-formpsu">
+                            <div class="upload-info">
+                                <span class="doc-code">E</span>
+                                <div class="doc-title-wrapper">
+                                    <h4 class="doc-name">Form Rincian PSU yang Akan Diserahkan</h4>
+                                    <p class="doc-desc">Tabel inventarisasi PSU lengkap beserta volume dan data teknis (bisa diunduh format cetaknya setelah diisi di langkah 2).</p>
+                                </div>
+                            </div>
+                            <div class="upload-action-zone">
+                                <input type="file" id="psu-file-formpsu" class="file-input-hidden" data-required="true">
+                                <div class="drop-zone" data-input-id="psu-file-formpsu">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Pilih Berkas / Drag & Drop</span>
+                                </div>
+                                <div class="file-uploaded-preview" style="display:none;">
+                                    <span class="uploaded-filename"><i class="fa-solid fa-file-pdf"></i> file.pdf</span>
+                                    <button type="button" class="btn-remove-file" data-input-id="psu-file-formpsu"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- STEP 4: PSU Review -->
+                <div class="form-step-content" data-step-content="4">
+                    <h3 class="step-title">Langkah 4: Tinjau Kembali & Kirim Permohonan PSU</h3>
+                    <p class="step-subtitle-info"><i class="fa-solid fa-shield-halved text-cyan"></i> Harap verifikasi rincian data aset yang akan dihibahkan ke Pemda untuk keperluan fasilitas umum warga perumahan.</p>
+                    
+                    <div class="review-panel glass-effect-sub">
+                        <div class="review-row">
+                            <span class="review-label">Penanggung Jawab:</span>
+                            <span class="review-value" id="rev-psu-owner">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">NIK:</span>
+                            <span class="review-value" id="rev-psu-ktp">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Badan Usaha / PT:</span>
+                            <span class="review-value" id="rev-psu-company">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Kontak WhatsApp:</span>
+                            <span class="review-value" id="rev-psu-phone">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Nama Perumahan:</span>
+                            <span class="review-value" id="rev-psu-project">-</span>
+                        </div>
+                        <div class="review-row">
+                            <span class="review-label">Lokasi:</span>
+                            <span class="review-value" id="rev-psu-location">-</span>
+                        </div>
+                        
+                        <div class="review-row review-assets-col">
+                            <span class="review-label">Aset PSU yang Dilaporkan:</span>
+                            <div class="review-assets-list-sub" id="rev-psu-assets-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        
+                        <div class="review-row doc-status-row">
+                            <span class="review-label">Persyaratan Dokumen PSU:</span>
+                            <span class="review-value doc-status-pills color-cyan" id="rev-psu-docs-status">0 / 5 Berkas Terunggah</span>
+                        </div>
+                    </div>
+
+                    <div class="terms-acceptance">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="psu-terms-check" required>
+                            <span class="checkmark"></span>
+                            <span class="terms-text">Kami menyatakan sanggup menyerahkan prasarana, sarana, dan utilitas (PSU) tersebut di atas kepada Pemerintah Daerah dalam keadaan <strong>baik, siap digunakan, bebas dari sengketa hukum</strong>, serta bersedia memfasilitasi survei kelayakan tim teknis.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Wizard Actions -->
+                <div class="wizard-actions">
+                    <button type="button" class="btn btn-muted btn-prev" disabled><i class="fa-solid fa-angle-left"></i> Sebelumnya</button>
+                    <button type="button" class="btn btn-secondary btn-next">Berikutnya <i class="fa-solid fa-angle-right"></i></button>
+                    <button type="submit" class="btn btn-success btn-submit-form" style="display: none;"><i class="fa-solid fa-check-double"></i> Serahkan PSU Perumahan</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= TRACKING / USER HISTORY VIEW ================= -->
+        <section id="view-history" class="app-view">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-list-check"></i> Dashboard Pelacakan Berkas Pemohon</h2>
+                <p>Pantau kemajuan verifikasi dan status persetujuan berkas yang telah Anda ajukan secara real-time.</p>
+            </div>
+
+            <!-- Track Logged In Area -->
+            <div id="track-logged-in-area" style="display: none;">
+                <div class="tracking-summary-panel glass-effect">
+                    <div class="user-profile-summary">
+                        <img src="" alt="Google Profile" class="avatar-large" id="track-user-avatar">
+                        <div class="user-profile-details">
+                            <h3 id="track-user-name">Nama Pemohon</h3>
+                            <p id="track-user-email">emailpemohon@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="stats-pills-row">
+                        <div class="stat-pill glass-effect-sub">
+                            <span class="stat-num color-indigo" id="stat-count-siteplan">0</span>
+                            <span class="stat-lbl">Permohonan Site Plan</span>
+                        </div>
+                        <div class="stat-pill glass-effect-sub">
+                            <span class="stat-num color-cyan" id="stat-count-psu">0</span>
+                            <span class="stat-lbl">Permohonan PSU</span>
+                        </div>
+                        <div class="stat-pill glass-effect-sub">
+                            <span class="stat-num color-yellow" id="stat-count-pending">0</span>
+                            <span class="stat-lbl">Menunggu Verifikasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-table-container glass-effect">
+                    <h3 class="table-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pengajuan Anda</h3>
+                    <div class="table-responsive-wrapper">
+                        <table class="table-history" id="table-history">
+                            <thead>
+                                <tr>
+                                    <th>No. Tiket / ID</th>
+                                    <th>Jenis Layanan</th>
+                                    <th>Nama Proyek / Perumahan</th>
+                                    <th>Tanggal Pengajuan</th>
+                                    <th>Status Terkini</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                <!-- Populated dynamically via JS -->
+                                <tr class="no-data-row">
+                                    <td colspan="6">
+                                        <div class="no-data-msg">
+                                            <i class="fa-solid fa-folder-open"></i>
+                                            <p>Belum ada riwayat pengajuan permohonan untuk akun ini.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Guest / Public Search Area -->
+            <div id="track-guest-area" style="display: none;">
+                <div class="tracking-guest-panel glass-effect" style="padding: 3rem 2.5rem; text-align: center; margin-bottom: 3rem;">
+                    <div class="guest-icon-wrapper" style="width: 70px; height: 70px; background: rgba(59, 130, 246, 0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem auto;">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Lacak Status Berkas Anda</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 550px; margin: 0 auto 2rem auto; line-height: 1.5;">Masukkan nomor tiket/ID permohonan yang diberikan sistem setelah pengisian formulir (Contoh: <strong>SP-2026-9281</strong> atau <strong>PSU-2026-7732</strong>) untuk melacak kemajuannya secara langsung.</p>
+                    
+                    <!-- Search Input Box -->
+                    <div class="search-ticket-box" style="display: flex; max-width: 550px; margin: 0 auto 2.5rem auto; gap: 0.5rem;">
+                        <input type="text" id="input-search-ticket" class="form-control" placeholder="Masukkan nomor tiket Anda..." style="height: 48px; font-size: 1rem; border-radius: var(--border-radius-sm); border-color: var(--glass-border);">
+                        <button type="button" class="btn btn-primary" id="btn-search-ticket" style="height: 48px; padding: 0 1.5rem; font-family: var(--font-heading); font-weight: 700; margin: 0;"><i class="fa-solid fa-magnifying-glass"></i> Lacak Berkas</button>
+                    </div>
+
+                    <!-- Divider for Login Prompt -->
+                    <div class="admin-login-divider" style="margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto;">
+                        <span>ATAU MASUK KE AKUN</span>
+                    </div>
+
+                    <!-- Dynamic Login Actions -->
+                    <div class="guest-login-actions" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-login-google" id="btn-guest-login-user" style="padding: 0.75rem 1.5rem; font-family: var(--font-heading); font-weight: 700; margin: 0;"><i class="fa-solid fa-user-tie"></i> Masuk sebagai Pemohon</button>
+                        <button type="button" class="btn btn-secondary" id="btn-guest-login-admin" style="padding: 0.75rem 1.5rem; font-family: var(--font-heading); font-weight: 700; margin: 0;"><i class="fa-solid fa-user-shield"></i> Masuk sebagai Admin</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMINISTRATIVE BOARD VIEW ================= -->
+        <section id="view-admin" class="app-view">
+            <div class="section-header">
+                <span class="badge badge-admin"><i class="fa-solid fa-user-shield"></i> Ruang Kerja Petugas</span>
+                <h2>Sistem Pengelolaan & Verifikasi Berkas (Admin Pokja PKP)</h2>
+                <p>Verifikasi data masuk, unduh dokumen lampiran pemohon, lakukan pembaharuan status kemajuan, dan kirim catatan tinjauan.</p>
+            </div>
+
+            <!-- Tab Navigation for Admin Panel -->
+            <div class="admin-tab-nav">
+                <button type="button" class="admin-tab-btn active" id="btn-admin-tab-apps">
+                    <i class="fa-solid fa-inbox"></i> Antrean Permohonan
+                </button>
+                <button type="button" class="admin-tab-btn" id="btn-admin-tab-users">
+                    <i class="fa-solid fa-users-gear"></i> Database Pengguna &amp; Riwayat
+                </button>
+            </div>
+
+            <!-- Tab Content 1: Applications Queue -->
+            <div id="admin-tab-apps-content" class="admin-tab-content-pane">
+                <div class="admin-grid">
+                    <!-- Left: Application List -->
+                    <div class="admin-sidebar glass-effect">
+                        <div class="sidebar-header">
+                            <h3><i class="fa-solid fa-inbox"></i> Daftar Masuk</h3>
+                            <div class="admin-filter-bar">
+                                <select class="form-control" id="admin-filter-status">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="Diajukan">Menunggu Verifikasi</option>
+                                    <option value="Verifikasi">Sedang Diverifikasi</option>
+                                    <option value="Presentasi">Presentasi Teknis</option>
+                                    <option value="Survei">Survei Lapangan</option>
+                                    <option value="Disetujui">Disetujui</option>
+                                    <option value="Ditolak">Ditolak</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="admin-list-container" id="admin-list-queue">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Application Details & Review Actions -->
+                    <div class="admin-detail-panel glass-effect" id="admin-detail-view-pane">
+                        <div class="no-selected-placeholder">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <h3>Pilih Berkas Pengajuan</h3>
+                            <p>Klik salah satu baris permohonan di antrean kiri untuk melakukan verifikasi, validasi dokumen, dan pembaruan status pelacakan.</p>
+                        </div>
+                        
+                        <div class="admin-detail-content" style="display: none;" id="admin-detail-content-area">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Registered Users Database (hidden by default) -->
+            <div id="admin-tab-users-content" class="admin-tab-content-pane" style="display: none;">
+                <div class="glass-effect" style="padding: 2rem; border-radius: var(--border-radius-lg);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-primary);"><i class="fa-solid fa-users"></i> Database Pengembang Sip-Perkim</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">Daftar seluruh akun pemohon/pengembang yang terdaftar beserta informasi credentials dan pelacakan masuk mereka.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="table-users-wrapper">
+                        <table class="table-users">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">No</th>
+                                    <th>Gmail Pengembang</th>
+                                    <th>Penanggung Jawab</th>
+                                    <th>Nama Perusahaan</th>
+                                    <th>Kata Sandi</th>
+                                    <th style="text-align: center;">Jumlah Masuk</th>
+                                    <th>Masuk Terakhir</th>
+                                    <th style="width: 200px; text-align: center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody">
+                                <!-- Loaded dynamically via javascript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="main-footer glass-effect">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>&copy; 2026 Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Ketapang. Semua Hak Dilindungi.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://instagram.com/dpkpketapang" target="_blank" class="social-link" title="Instagram DPKP Ketapang">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="https://facebook.com/dpkpketapang" target="_blank" class="social-link" title="Facebook DPKP Ketapang">
+                    <i class="fa-brands fa-facebook"></i> Facebook
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= AUTHENTICATION MODAL OVERLAY ================= -->
+    <div class="modal-overlay" id="auth-modal" style="display: none;">
+        <div class="modal-card glass-effect auth-modal-card">
+            <div class="modal-header">
+                <div class="brand-logo" style="justify-content: center; margin-bottom: 0.75rem; gap: 0.5rem; display: flex; align-items: center; width: 100%;">
+                    <img src="logo-ketapang.jpg" alt="Logo" class="brand-logo-img" style="height: 38px; width: auto; filter: url(#transparent-logo);">
+                    <div class="brand-text" style="text-align: left;">
+                        <span class="brand-title" style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); display: block;">Sip Perumahan Rakyat</span>
+                        <span class="brand-subtitle" style="font-size: 0.72rem; color: var(--text-muted); display: block; line-height: 1;">Dinas Perumahan Rakyat Kab. Ketapang</span>
+                    </div>
+                </div>
+                <h3>Masuk ke Portal Sip Perumahan Rakyat</h3>
+                <p>Silakan masuk menggunakan Email Gmail atau Email/Username Dinas.</p>
+                <button class="btn-close-modal" id="btn-close-auth-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="form-unified-login" class="unified-login-form-ui" style="max-width: 380px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; gap: 0.95rem;">
+                    
+                    <!-- Unified inputs container (hidden when connecting Google) -->
+                    <div id="unified-form-fields-wrapper" style="display: flex; flex-direction: column; gap: 0.95rem; width: 100%;">
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <label for="login-identity-input" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-user"></i> Email Gmail / Username Petugas</label>
+                            <input type="text" id="login-identity-input" class="form-control" placeholder="nama.pengembang@gmail.com atau username dinas" style="height: 40px; font-size: 0.88rem;" required>
+                            <span class="small-info-text" style="font-size: 0.68rem; color: var(--text-muted); display: block; margin-top: 0.15rem; line-height: 1.2;">* Pemohon wajib menggunakan Gmail (@gmail.com). Petugas Dinas menggunakan email/username resmi.</span>
+                        </div>
+
+                        <!-- Dynamic Developer Name field, slides in only when a Gmail address is typed -->
+                        <div class="form-group" id="group-developer-name" style="display: none; margin-bottom: 0.25rem;">
+                            <label for="login-developer-name-input" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-user-gear"></i> Nama Pengembang / Perusahaan</label>
+                            <input type="text" id="login-developer-name-input" class="form-control" placeholder="Contoh: Adi Wijaya (PT. Kalbar Jaya)" style="height: 40px; font-size: 0.88rem;">
+                            <span class="small-info-text" style="font-size: 0.68rem; color: var(--text-muted); display: block; margin-top: 0.15rem;">* Wajib diisi untuk pendaftaran/masuk Pemohon baru.</span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                <label for="login-password-input" style="font-size: 0.78rem; font-weight: 600; margin: 0;"><i class="fa-solid fa-key"></i> Password</label>
+                                <a href="#" id="btn-forgot-password-trigger" style="font-size: 0.72rem; color: var(--primary); text-decoration: none; font-weight: 600; background: none; border: none; padding: 0;">Lupa Password?</a>
+                            </div>
+                            <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                                <input type="password" id="login-password-input" class="form-control" placeholder="Masukkan password..." style="height: 40px; font-size: 0.88rem; width: 100%; padding-right: 40px;" required>
+                                <button type="button" id="btn-toggle-login-password" style="position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1rem; padding: 0; line-height: 1;"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                            <span class="small-info-text" id="password-requirement-hint" style="font-size: 0.68rem; color: var(--text-muted); display: none; margin-top: 0.15rem; line-height: 1.2;">* Pemohon: Panjang 5-15 karakter & wajib mengandung karakter unik (misal: @,#,$,!,dll.)</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.5rem; font-family: var(--font-heading); font-weight: 700; width: 100%; height: 42px; padding: 0; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Portal</button>
+
+                        <!-- Alternative: Sign Up / Google Auth connector -->
+                        <div style="text-align: center; margin-top: 0.5rem; border-top: 1px dashed var(--glass-border); padding-top: 0.95rem;">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Atau hubungkan secara instan jika belum memiliki akun:</span>
+                            <button type="button" class="btn btn-login-google" id="btn-unified-connect-google" style="height: 38px; width: 100%; font-size: 0.85rem; font-family: var(--font-heading); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(59, 130, 246, 0.08); color: var(--primary); border: 1px dashed var(--primary); margin: 0;"><i class="fa-brands fa-google"></i> Hubungkan dengan Akun Gmail</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Simulated Google Connection panel -->
+                    <div id="google-connection-container" style="display: none; width: 100%;">
+                        <!-- Content injected dynamically via Javascript -->
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <p class="google-terms">Sistem Pelayanan Terpadu Sip Perumahan Rakyat Dinas Perkim Kabupaten Ketapang melindungi kerahasiaan seluruh berkas permohonan Anda. Sebelum menggunakan sistem ini, harap pelajari <a href="#">Kebijakan Privasi</a> kami.</p>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <!-- ================= DETAIL TRACKING POPUP MODAL ================= -->
+    <div class="modal-overlay" id="detail-modal" style="display: none;">
+        <div class="modal-card glass-effect detail-modal-card">
+            <button class="btn-close-modal" id="btn-close-detail-modal">&times;</button>
+            <div id="detail-modal-inject-area">
+                <!-- Rendered Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= INTEGRATED DOCUMENT VIEWER LIGHTBOX ================= -->
+    <div class="modal-overlay" id="lightbox-modal" style="display: none;">
+        <div class="lightbox-card glass-effect">
+            <div class="lightbox-header">
+                <h4 id="lightbox-doc-title">Nama Dokumen.pdf</h4>
+                <button class="btn-close-modal" id="btn-close-lightbox">&times;</button>
+            </div>
+            <div class="lightbox-body">
+                <!-- Beautiful dummy simulated document view with glass design -->
+                <div class="mock-doc-viewer">
+                    <i class="fa-regular fa-file-pdf mock-doc-icon"></i>
+                    <h3 id="mock-doc-viewer-filename">KTP_Adi_Wijaya.pdf</h3>
+                    <p class="mock-doc-meta">Ukuran: 1.8 MB | Tipe: PDF Dokumen Resmi Pindai</p>
+                    <div class="mock-doc-visual-stamp">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>TERVERIFIKASI SISTEM</span>
+                    </div>
+                    <div class="mock-doc-pages">
+                        <span class="page-ind">Halaman 1 dari 1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lightbox-footer">
+                <button class="btn btn-secondary-sub" id="btn-lightbox-download"><i class="fa-solid fa-download"></i> Unduh Berkas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EDIT PROFILE MODAL OVERLAY ================= -->
+    <div class="modal-overlay" id="edit-profile-modal" style="display: none;">
+        <div class="modal-card glass-effect auth-modal-card">
+            <div class="modal-header">
+                <button class="btn-close-modal" id="btn-close-edit-profile-modal">&times;</button>
+                <div class="brand-logo" style="justify-content: center; margin-bottom: 0.75rem; gap: 0.5rem; display: flex; align-items: center; width: 100%;">
+                    <img src="logo-ketapang.jpg" alt="Logo" class="brand-logo-img" style="height: 38px; width: auto; filter: url(#transparent-logo);">
+                    <div class="brand-text" style="text-align: left;">
+                        <span class="brand-title" style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); display: block;">Sip Perumahan Rakyat</span>
+                        <span class="brand-subtitle" style="font-size: 0.72rem; color: var(--text-muted); display: block; line-height: 1;">Dinas Perumahan Rakyat Kab. Ketapang</span>
+                    </div>
+                </div>
+                <h3>Edit Profil Pengembang</h3>
+                <p>Perbarui informasi profil penanggung jawab dan instansi pengembang Anda.</p>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-profile" style="max-width: 380px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; gap: 0.95rem;">
+                    <div class="form-group" style="margin-bottom: 0.25rem;">
+                        <label for="edit-profile-username" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-envelope"></i> Nama Pengguna (Email Gmail)</label>
+                        <input type="email" id="edit-profile-username" class="form-control" style="height: 40px; font-size: 0.88rem;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.25rem;">
+                        <label for="edit-profile-name" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-user"></i> Nama Lengkap Penanggung Jawab</label>
+                        <input type="text" id="edit-profile-name" class="form-control" style="height: 40px; font-size: 0.88rem;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.25rem;">
+                        <label for="edit-profile-company" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-building"></i> Nama Pengembang / Perusahaan</label>
+                        <input type="text" id="edit-profile-company" class="form-control" style="height: 40px; font-size: 0.88rem;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.25rem;">
+                        <label for="edit-profile-password" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;"><i class="fa-solid fa-key"></i> Kata Sandi (Password)</label>
+                        <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                            <input type="password" id="edit-profile-password" class="form-control" placeholder="Kata sandi baru..." style="height: 40px; font-size: 0.88rem; width: 100%; padding-right: 40px;" required>
+                            <button type="button" id="btn-toggle-edit-password" style="position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1rem; padding: 0; line-height: 1;"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                        <span style="font-size: 0.65rem; color: var(--text-muted); line-height: 1.2; display: block; margin-top: 0.15rem;">* Panjang 5-15 karakter & wajib mengandung karakter unik (misal: @,#,$,!,dll.)</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.5rem; font-family: var(--font-heading); font-weight: 700; width: 100%; height: 42px; padding: 0; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;"><i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= USER LOGIN HISTORY TIMELINE MODAL OVERLAY ================= -->
+    <div class="modal-overlay" id="user-history-modal" style="display: none;">
+        <div class="modal-card glass-effect auth-modal-card" style="max-width: 480px;">
+            <div class="modal-header">
+                <button class="btn-close-modal" id="btn-close-user-history-modal">&times;</button>
+                <div class="brand-logo" style="justify-content: center; margin-bottom: 0.75rem; gap: 0.5rem; display: flex; align-items: center; width: 100%;">
+                    <img src="logo-ketapang.jpg" alt="Logo" class="brand-logo-img" style="height: 38px; width: auto; filter: url(#transparent-logo);">
+                    <div class="brand-text" style="text-align: left;">
+                        <span class="brand-title" style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); display: block;">Sip Perumahan Rakyat</span>
+                        <span class="brand-subtitle" style="font-size: 0.72rem; color: var(--text-muted); display: block; line-height: 1;">Dinas Perumahan Rakyat Kab. Ketapang</span>
+                    </div>
+                </div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800;"><i class="fa-solid fa-clock-rotate-left"></i> Log Riwayat Masuk Pengguna</h3>
+                <p id="user-history-email-subtitle" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">email.developer@gmail.com</p>
+            </div>
+            <div class="modal-body" style="max-height: 350px; overflow-y: auto; padding-right: 0.5rem; text-align: left;">
+                <div id="user-history-timeline-container">
+                    <!-- Dynamic timeline elements go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FORGOT PASSWORD & OTP VERIFICATION MODAL OVERLAY ================= -->
+    <div class="modal-overlay" id="forgot-password-modal" style="display: none;">
+        <div class="modal-card glass-effect auth-modal-card" style="max-width: 400px;">
+            <div class="modal-header">
+                <button class="btn-close-modal" id="btn-close-forgot-modal">&times;</button>
+                <div class="brand-logo" style="justify-content: center; margin-bottom: 0.75rem; gap: 0.5rem; display: flex; align-items: center; width: 100%;">
+                    <img src="logo-ketapang.jpg" alt="Logo" class="brand-logo-img" style="height: 38px; width: auto; filter: url(#transparent-logo);">
+                    <div class="brand-text" style="text-align: left;">
+                        <span class="brand-title" style="font-size: 1.15rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); display: block;">Sip Perumahan Rakyat</span>
+                        <span class="brand-subtitle" style="font-size: 0.72rem; color: var(--text-muted); display: block; line-height: 1;">Dinas Perumahan Rakyat Kab. Ketapang</span>
+                    </div>
+                </div>
+                <h3>Atur Ulang Kata Sandi</h3>
+                <p id="forgot-modal-desc">Konfirmasi email Anda yang terdaftar untuk memverifikasi identitas Anda.</p>
+            </div>
+            
+            <div class="modal-body" style="padding-top: 0.5rem;">
+                
+                <!-- STEP 1: Input Email Form -->
+                <div id="forgot-step-1" class="forgot-step-pane">
+                    <form id="form-forgot-email" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="forgot-email-input" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.35rem;"><i class="fa-solid fa-envelope"></i> Masukkan Alamat Gmail Terdaftar</label>
+                            <input type="email" id="forgot-email-input" class="form-control" placeholder="Contoh: nama.pengembang@gmail.com" style="height: 40px; font-size: 0.88rem;" required>
+                            <span class="small-info-text" style="font-size: 0.65rem; color: var(--text-muted); line-height: 1.2; display: block; margin-top: 0.2rem;">* Sistem akan mengirimkan 6 digit kode OTP verifikasi ke email Anda.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" style="height: 42px; margin: 0; font-family: var(--font-heading); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;"><i class="fa-solid fa-paper-plane"></i> Kirim Kode OTP</button>
+                    </form>
+                </div>
+
+                <!-- STEP 2: Input OTP Form -->
+                <div id="forgot-step-2" class="forgot-step-pane" style="display: none;">
+                    <form id="form-forgot-otp" style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+                        <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin: 0; line-height: 1.4;">
+                            Kode OTP verifikasi telah dikirim ke <strong id="forgot-otp-sent-email" class="color-indigo">email@gmail.com</strong>.<br>
+                            Harap masukkan 6 digit kode di bawah ini:
+                        </p>
+                        
+                        <!-- Sleek 6-digit OTP Input Container -->
+                        <div class="otp-inputs-wrapper" style="display: flex; gap: 0.5rem; justify-content: center; margin: 0.5rem 0;">
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-1" required>
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-2" required>
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-3" required>
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-4" required>
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-5" required>
+                            <input type="text" maxlength="1" class="otp-digit" id="otp-6" required>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; font-size: 0.75rem; margin-top: 0.25rem;">
+                            <span id="otp-timer-text" style="color: var(--text-muted); font-weight: 600;"><i class="fa-regular fa-clock"></i> Kirim Ulang OTP dalam <span id="otp-countdown" class="color-indigo">60</span>s</span>
+                            <button type="button" id="btn-resend-otp" class="btn btn-secondary-sub" style="display: none; height: 28px; padding: 0 0.5rem; font-size: 0.7rem; margin: 0; line-height: 28px;">Kirim Ulang</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" style="height: 42px; margin-top: 0.5rem; font-family: var(--font-heading); font-weight: 700; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;"><i class="fa-solid fa-circle-check"></i> Verifikasi Kode OTP</button>
+                    </form>
+                </div>
+
+                <!-- STEP 3: Reset Password Form -->
+                <div id="forgot-step-3" class="forgot-step-pane" style="display: none;">
+                    <form id="form-forgot-reset-pass" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <label for="forgot-new-password" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.35rem;"><i class="fa-solid fa-key"></i> Kata Sandi Baru</label>
+                            <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                                <input type="password" id="forgot-new-password" class="form-control" placeholder="Kata sandi baru..." style="height: 40px; font-size: 0.88rem; width: 100%; padding-right: 40px;" required>
+                                <button type="button" id="btn-toggle-forgot-pass-1" style="position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1rem; padding: 0; line-height: 1;"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <label for="forgot-confirm-password" style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.35rem;"><i class="fa-solid fa-lock"></i> Konfirmasi Kata Sandi Baru</label>
+                            <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                                <input type="password" id="forgot-confirm-password" class="form-control" placeholder="Ulangi kata sandi baru..." style="height: 40px; font-size: 0.88rem; width: 100%; padding-right: 40px;" required>
+                                <button type="button" id="btn-toggle-forgot-pass-2" style="position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1rem; padding: 0; line-height: 1;"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                            <span class="small-info-text" style="font-size: 0.65rem; color: var(--text-muted); line-height: 1.2; display: block; margin-top: 0.25rem; margin-left: 0.1rem;">* Panjang 5-15 karakter & wajib mengandung karakter unik (misal: @,#,$,!,dll.)</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" style="height: 42px; margin-top: 0.5rem; font-family: var(--font-heading); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;"><i class="fa-solid fa-floppy-disk"></i> Simpan Kata Sandi Baru</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-notification" id="app-toast">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span class="toast-message">Pesan sukses disini</span>
+    </div>
+
+    <!-- Javascript modules -->
+    <!-- Supabase JS Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize visual animations after page load
+        document.addEventListener("DOMContentLoaded", () => {
+            // Trigger stats counter animation
+            if (typeof animateCounters === "function") animateCounters();
+            // Trigger card entrance animations
+            if (typeof initCardAnimations === "function") initCardAnimations();
+        });
+    </script>
+</body>
+</html>
